@@ -1,0 +1,113 @@
+:root {
+    --bg: #e0e5ec;
+    --light-shadow: rgba(255, 255, 255, 0.8);
+    --dark-shadow: rgba(163, 177, 198, 0.6);
+    --accent: #4f46e5;
+    --text: #2d3436;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto Mono', monospace;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calc-shell {
+    width: 360px;
+    padding: 30px;
+    background: var(--bg);
+    border-radius: 40px;
+    box-shadow: 15px 15px 30px var(--dark-shadow),
+                -15px -15px 30px var(--light-shadow);
+}
+
+.readout {
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 20px;
+    box-shadow: inset 8px 8px 16px var(--dark-shadow),
+                inset -8px -8px 16px var(--light-shadow);
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.last-val {
+    color: var(--text);
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+.live-val {
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.keys-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    border: none;
+    outline: none;
+    background: var(--bg);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 6px 6px 12px var(--dark-shadow),
+                -6px -6px 12px var(--light-shadow);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:active {
+    box-shadow: inset 4px 4px 8px var(--dark-shadow),
+                inset -4px -4px 8px var(--light-shadow);
+    transform: scale(0.98);
+}
+
+.span-two {
+    grid-column: span 2;
+    width: 140px;
+    border-radius: 30px;
+}
+
+.op-key {
+    color: var(--accent);
+}
+
+.eq-key {
+    background: var(--accent);
+    color: white;
+    box-shadow: 6px 6px 12px rgba(79, 70, 229, 0.3),
+                -6px -6px 12px var(--light-shadow);
+}
+
+.eq-key:active {
+    background: var(--primary-dark);
+    box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2);
+}

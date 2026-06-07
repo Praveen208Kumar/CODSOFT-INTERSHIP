@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Signup Flow - UI/UX Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Mobile Container Mockup */
+        .mobile-frame {
+            width: 375px;
+            height: 750px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 24px;
+            background: white;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen.hidden {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .screen.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        /* Header UI */
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .header p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Interest Chips */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            padding: 10px 18px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Success Icon */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 60px auto 30px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--success);
+        }
+
+        .success-checkmark svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .progress-inner {
+            height: 100%;
+            background: var(--primary);
+            width: 33%;
+            transition: width 0.4s ease;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="progress-bar">
+            <div class="progress-inner" id="progress"></div>
+        </div>
+
+        
+        <div class="screen" id="screen1">
+            <div class="header">
+                <h1>Create Account</h1>
+                <p>Welcome! Join thousands of users enjoying our platform today.</p>
+            </div>
+            
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@company.com" id="email">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Min. 8 characters" id="password">
+            </div>
+
+            <button class="btn-primary" onclick="nextScreen(2)">Continue</button>
+            
+            <div class="security-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Secure & Encrypted Signup
+            </div>
+        </div>
+
+        
+        <div class="screen hidden" id="screen2">
+            <div class="header">
+                <h1>Personalize It</h1>
+                <p>Tell us a bit about yourself so we can tailor your experience.</p>
+            </div>
+
+            <div class="form-group">
+                <label>What's your name?</label>
+                <input type="text" placeholder="Full Name" id="name">
+            </div>
+
+            <div class="form-group">
+                <label>Your Interests</label>
+                <div class="chips-container">
+                    <div class="chip" onclick="toggleChip(this)">Technology</div>
+                    <div class="chip" onclick="toggleChip(this)">Design</div>
+                    <div class="chip" onclick="toggleChip(this)">Business</div>
+                    <div class="chip" onclick="toggleChip(this)">Health</div>
+                    <div class="chip" onclick="toggleChip(this)">Travel</div>
+                    <div class="chip" onclick="toggleChip(this)">Art</div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="nextScreen(3)">Finish Signup</button>
+        </div>
+
+        
+        <div class="screen hidden" id="screen3">
+            <div class="success-checkmark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            
+            <div class="header" style="text-align: center; margin-bottom: 0;">
+                <h1 id="welcomeText">You're All Set!</h1>
+                <p>We've sent a verification email. Click the link to start your journey.</p>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 60px;" onclick="location.reload()">Explore the App</button>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenNum) {
+            const current = document.querySelector('.screen:not(.hidden)');
+            const next = document.getElementById('screen' + screenNum);
+            const progress = document.getElementById('progress');
+
+            // Personalization logic
+            if (screenNum === 3) {
+                const name = document.getElementById('name').value;
+                if (name) {
+                    document.getElementById('welcomeText').innerText = `Welcome, ${name}!`;
+                }
+            }
+
+            current.classList.add('prev');
+            setTimeout(() => {
+                current.classList.add('hidden');
+                current.classList.remove('prev');
+                next.classList.remove('hidden');
+            }, 50);
+
+            // Update progress bar
+            progress.style.width = (screenNum / 3 * 100) + '%';
+        }
+
+        function toggleChip(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
